@@ -1,0 +1,90 @@
+@prefix sop:  <https://playbook.example/sop#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Tiny SOP / regulation-compliance demo graph.
+# This is illustrative sample data, not a real ontology.
+# Replace by pointing the container at your own TTL (see README).
+#################################################################
+
+### Departments
+sop:dept-qa   a sop:Department ; rdfs:label "Quality Assurance" .
+sop:dept-ops  a sop:Department ; rdfs:label "Operations" .
+sop:dept-it   a sop:Department ; rdfs:label "Information Technology" .
+
+### Regulations
+sop:reg-gdpr a sop:Regulation ;
+    sop:regulationCode "GDPR Art. 32" ;
+    rdfs:label "Security of processing" .
+
+sop:reg-iso9001 a sop:Regulation ;
+    sop:regulationCode "ISO 9001:2015 §7.5" ;
+    rdfs:label "Documented information" .
+
+sop:reg-gmp a sop:Regulation ;
+    sop:regulationCode "EU GMP Annex 11" ;
+    rdfs:label "Computerised systems" .
+
+#################################################################
+# SOP-001 — Onboarding a new data-processing vendor
+#################################################################
+sop:sop-001 a sop:SOP ;
+    sop:title "Onboarding a New Data-Processing Vendor" ;
+    sop:ownedBy sop:dept-qa ;
+    sop:effectiveDate "2025-03-01"^^xsd:date ;
+    sop:compliesWith sop:reg-gdpr , sop:reg-iso9001 ;
+    sop:hasStep sop:sop-001-s1 , sop:sop-001-s2 , sop:sop-001-s3 .
+
+sop:sop-001-s1 a sop:Step ;
+    sop:stepNumber 1 ;
+    sop:stepText "Collect the vendor's data-protection impact assessment." .
+sop:sop-001-s2 a sop:Step ;
+    sop:stepNumber 2 ;
+    sop:stepText "Verify encryption-in-transit and at-rest controls." ;
+    sop:compliesWith sop:reg-gdpr .
+sop:sop-001-s3 a sop:Step ;
+    sop:stepNumber 3 ;
+    sop:stepText "Record the signed data-processing agreement in the registry." ;
+    sop:compliesWith sop:reg-iso9001 .
+
+#################################################################
+# SOP-002 — Quarterly access review
+#################################################################
+sop:sop-002 a sop:SOP ;
+    sop:title "Quarterly User Access Review" ;
+    sop:ownedBy sop:dept-it ;
+    sop:effectiveDate "2025-01-15"^^xsd:date ;
+    sop:compliesWith sop:reg-gdpr , sop:reg-gmp ;
+    sop:hasStep sop:sop-002-s1 , sop:sop-002-s2 .
+
+sop:sop-002-s1 a sop:Step ;
+    sop:stepNumber 1 ;
+    sop:stepText "Export the current access-control list for each system." .
+sop:sop-002-s2 a sop:Step ;
+    sop:stepNumber 2 ;
+    sop:stepText "Revoke entitlements for users who changed role or left." ;
+    sop:compliesWith sop:reg-gdpr .
+
+#################################################################
+# SOP-003 — Batch release for production
+#################################################################
+sop:sop-003 a sop:SOP ;
+    sop:title "Batch Release for Production" ;
+    sop:ownedBy sop:dept-ops ;
+    sop:effectiveDate "2024-11-20"^^xsd:date ;
+    sop:compliesWith sop:reg-gmp ;
+    sop:hasStep sop:sop-003-s1 , sop:sop-003-s2 , sop:sop-003-s3 .
+
+sop:sop-003-s1 a sop:Step ;
+    sop:stepNumber 1 ;
+    sop:stepText "Confirm all in-process checks passed and are signed off." ;
+    sop:compliesWith sop:reg-gmp .
+sop:sop-003-s2 a sop:Step ;
+    sop:stepNumber 2 ;
+    sop:stepText "Reconcile the electronic batch record against the master recipe." ;
+    sop:compliesWith sop:reg-gmp .
+sop:sop-003-s3 a sop:Step ;
+    sop:stepNumber 3 ;
+    sop:stepText "Authorise release with a qualified-person electronic signature." .
